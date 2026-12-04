@@ -1,0 +1,3 @@
+export const products=[{id:'burger',name:'House burger',description:'Grilled beef, crisp lettuce, house dressing.',price:99,image:'/burger.svg',detail:'01 / THE CLASSIC'},{id:'pizza',name:'Margherita pizza',description:'Tomato, mozzarella and fresh basil.',price:149,image:'/pizza.svg',detail:'02 / FROM THE OVEN'},{id:'pasta',name:'Tomato pasta',description:'Penne tossed in a slow-cooked tomato sauce.',price:129,image:'/pasta.svg',detail:'03 / COMFORT FOOD'}] as const;
+export const peso=(n:number)=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP',maximumFractionDigits:0}).format(n);
+export const statuses=['pending','preparing','completed','cancelled'] as const;

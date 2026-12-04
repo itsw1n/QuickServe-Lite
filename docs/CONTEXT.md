@@ -1,0 +1,9 @@
+# Architecture decisions
+
+- Small profile, following the supplied Next.js and Tailwind references. `app` owns routes and composition; features own queries, actions, catalog, and monitoring. No Service/Repository layer unless policy becomes complex. Actions validate and enforce identity and RLS; the database owns row permissions.
+- Supabase SSR cookie-aware server client and proxy `getClaims()`; no browser client is created because there is no browser-side database interaction. PKCE callback has a fixed allowlisted origin and relative destination. No privileged client or service-role key.
+- Three tables: `profiles`, `orders`, `reviews`. Three fixed menu products in a typed catalog, with corresponding database check constraint. No products CRUD/table, cart, separate checkout or signup page. Create two disposable users through Supabase Auth dashboard. No customer names or real data required.
+- The `main` branch is secure. Security lab files are separate from the Next app and never deployed.
+- Solid cream, forest green, brick red; serif display type and restrained body text; uniform borders, no gradients or colored side-stripe cards. Original flat SVG food illustrations. Tailwind v4 semantic tokens, reusable Button with CVA, shared Section/Container, responsive layouts, semantic labels and reduced motion. No external image assets.
+- Real instrumented operation metrics run in one local Node production process; external blackbox probes measure actual local health availability. Vercel serverless metrics state is not exported. UptimeRobot checks the deployed health URL. Vercel Analytics and Speed Insights supplement monitoring.
+- No automated full production disaster recovery. A bounded actual CSV backup/merge restoration of test order records demonstrates recovery. Hourly backup target; 2 h RTO, 1 h RPO. A stale backup in the assigned incident demonstrates an RPO violation.

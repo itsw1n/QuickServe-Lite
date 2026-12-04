@@ -1,0 +1,30 @@
+groups:
+  - name: quickserve
+    rules:
+      - alert: QuickServeUnavailable
+        expr: probe_success{job="quickserve-health"} == 0 or up{job="quickserve-health"} == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: QuickServe health probe failed or could not be collected
+      - alert: QuickServeSlow
+        expr: probe_duration_seconds{job="quickserve-health"} > 1
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: QuickServe health probe exceeds one second
+      - alert: QuickServeOperationErrors
+        expr: sum(rate(quickserve_operation_errors_total[1m])) / clamp_min(sum(rate(quickserve_operations_total[1m])), 0.001) > 0.1
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: More than ten percent of instrumented operations failed
+      - alert: QuickServeFailedLogins
+        expr: increase(quickserve_operation_denied_total{operation="login"}[1m]) >= 3
+        labels:
+          severity: warning
+        annotations:
+          summary: Several failed login attempts; investigate before assuming an attack

@@ -1,0 +1,323 @@
+{
+  "title": "QuickServe Lite / Local operations",
+  "uid": "quickserve-lite",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Health probe success",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quickserve-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "probe_success{job=\"quickserve-health\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quickserve-prom"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Availability (5 min sample %)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quickserve-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * avg_over_time(probe_success{job=\"quickserve-health\"}[5m])",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quickserve-prom"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Probe response time",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quickserve-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "probe_duration_seconds{job=\"quickserve-health\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quickserve-prom"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Operation throughput",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quickserve-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(quickserve_operations_total[1m]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quickserve-prom"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Server failure rate (%)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quickserve-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * sum(rate(quickserve_operation_errors_total[1m])) / clamp_min(sum(rate(quickserve_operations_total[1m])), 0.001)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quickserve-prom"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Average instrumented operation time",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quickserve-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(quickserve_operation_duration_seconds_sum[1m])) / clamp_min(sum(rate(quickserve_operations_total[1m])), 0.001)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quickserve-prom"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Node process CPU (one core = 100%)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quickserve-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "quickserve_process_cpu_percent",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quickserve-prom"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Node process resident memory",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quickserve-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "quickserve_process_resident_memory_bytes",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quickserve-prom"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Failed logins (1 min)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quickserve-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "increase(quickserve_operation_denied_total{operation=\"login\"}[1m])",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quickserve-prom"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Prometheus scrape health",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quickserve-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "up{job=\"quickserve\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quickserve-prom"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      }
+    }
+  ]
+}
