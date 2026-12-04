@@ -25,3 +25,5 @@ Run `npm install`, `npm audit`, `npm run test`, `npm run typecheck`, `npm run li
 ## Packaging review
 
 TypeScript/TSX syntax transpilation and local imports, documentation links, JSON/YAML/SVG parsing, SQL structural guardrail review, no-gradient/side-stripe check, and rejection of unapproved recovery invocations passed. These static checks do not substitute for framework builds or database execution.
+
+Final counts: 24 TypeScript/TSX files, 50 local import references (before formatting), 28 Markdown links. Repeated the five logic tests after formatting. Both offline SQLite lab versions were executed: the unsafe fixed-input example reported a syntax failure, while the parameterized version returned the expected record. Tailwind CSS compilation and a static TSX-to-HTML render with fixture adapters succeeded; a headless-browser screenshot attempt timed out, so no browser visual or functional pass is claimed. The three branches share the same secure application code.
