@@ -7,6 +7,13 @@
   },
   "scripts": {
     "dev": "next dev",
+    "dev:local": "next dev",
+    "dev:live": "node --env-file-if-exists=.env.live node_modules/next/dist/bin/next dev",
+    "db:up": "npx supabase@latest start",
+    "db:down": "npx supabase@latest stop",
+    "db:reset": "npx supabase@latest db reset",
+    "stack:up": "npm run db:up && npm run monitoring:up",
+    "stack:down": "npm run monitoring:down && npm run db:down",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
